@@ -2,7 +2,7 @@
 #include <cassert>
 #include <cmath>
 
-namespace gmath {
+namespace math {
 template <typename T, std::size_t Trows, std::size_t Tcols>
 template <typename U>
 constexpr matrix_t<T, Trows, Tcols>::matrix_t(U v) noexcept {
@@ -14,7 +14,7 @@ template <typename T, std::size_t Trows, std::size_t Tcols>
 template <typename... Args>
 constexpr matrix_t<T, Trows, Tcols>::matrix_t(Args... args) noexcept {
   T value[] = {args...};
-  static_assert(sizeof...(args) == Trows*Tcols);
+  static_assert(sizeof...(args) == Trows * Tcols);
   for (std::size_t i{}; i < Trows; ++i) {
     for (std::size_t j{}; j < Tcols; ++j) {
       this->_value[i][j] = value[j + i * Tcols];
@@ -28,8 +28,8 @@ constexpr auto matrix_t<T, Trows, Tcols>::at(std::size_t row, std::size_t col) c
   return this->_value[row][col];
 }
 template <typename T, std::size_t Trows, std::size_t Tcols>
-constexpr auto matrix_t<T, Trows, Tcols>::swap(const matrix_t<T, Trows, Tcols>& rhs) noexcept -> void {
-  this->_value.swap(rhs);
+constexpr auto matrix_t<T, Trows, Tcols>::swap(matrix_t<T, Trows, Tcols>& rhs) noexcept -> void {
+  this->_value.swap(rhs._value);
 }
 
 template <typename T, std::size_t Trows, std::size_t Tcols>
@@ -182,5 +182,4 @@ constexpr auto operator/(const U scalar, const matrix_t<T, Trows, Tcols>& mat) n
   return res;
 }
 
-
-} // namespace gmath
+} // namespace math

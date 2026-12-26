@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <type_traits>
 
-namespace gmath {
+namespace math {
 template <typename T, std::size_t Trows, std::size_t Tcols>
 class matrix_t {
 public:
@@ -24,7 +24,7 @@ public:
   constexpr matrix_t(const matrix_t<T, Trows, Tcols>& rhs) noexcept = default;
 
   constexpr auto at(std::size_t row, std::size_t col) const noexcept -> T;
-  constexpr auto swap(const matrix_t<T, Trows, Tcols>& rhs) noexcept -> void;
+  constexpr auto swap(matrix_t<T, Trows, Tcols>& rhs) noexcept -> void;
 
   template <typename U>
   constexpr auto operator*(const U scalar) const noexcept -> matrix_t<T, Trows, Tcols>;
@@ -37,12 +37,10 @@ public:
 
   constexpr auto operator*(const matrix_t<T, Trows, Tcols>& rhs) const noexcept -> matrix_t<T, Trows, Tcols>;
   constexpr auto operator+(const matrix_t<T, Trows, Tcols>& rhs) const noexcept -> matrix_t<T, Trows, Tcols>;
-  constexpr auto operator-(const matrix_t<T, Trows, Tcols>& rhs) const noexcept -> matrix_t<T, Trows, Tcols>; 
+  constexpr auto operator-(const matrix_t<T, Trows, Tcols>& rhs) const noexcept -> matrix_t<T, Trows, Tcols>;
   constexpr auto operator*=(const matrix_t<T, Trows, Tcols>& rhs) noexcept -> matrix_t<T, Trows, Tcols>&;
   constexpr auto operator+=(const matrix_t<T, Trows, Tcols>& rhs) noexcept -> matrix_t<T, Trows, Tcols>&;
   constexpr auto operator-=(const matrix_t<T, Trows, Tcols>& rhs) noexcept -> matrix_t<T, Trows, Tcols>&;
-
-  
 
   constexpr auto operator[](std::size_t i) noexcept -> T*;
   constexpr auto operator[](std::size_t i) const noexcept -> const T*;
@@ -59,5 +57,5 @@ constexpr auto operator*(const U scalar, const matrix_t<T, Trows, Tcols>& mat) n
 template <typename T, std::size_t Trows, std::size_t Tcols, typename U>
 constexpr auto operator/(const U scalar, const matrix_t<T, Trows, Tcols>& mat) noexcept -> matrix_t<T, Trows, Tcols>;
 
-} // namespace gmath
+} // namespace math
 #include "matrix_template.inl"
