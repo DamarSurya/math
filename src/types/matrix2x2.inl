@@ -9,12 +9,11 @@ constexpr matrix_t<T, 2, 2>::matrix_t(U v) noexcept {
   }
 }
 template <typename T>
-template <typename X0, typename Y0, typename Z0,
-          typename X1, typename Y1, typename Z1>
+template <typename X0, typename Y0, typename X1, typename Y1>
 constexpr matrix_t<T, 2, 2>::matrix_t(X0 x0, Y0 y0,
                                       X1 x1, Y1 y1) noexcept {
-  static_assert(std::is_arithmetic_v<X0> && std::is_arithmetic_v<Y0>  );
-  static_assert(std::is_arithmetic_v<X1> && std::is_arithmetic_v<Y1>  );
+  static_assert(std::is_arithmetic_v<X0> && std::is_arithmetic_v<Y0>);
+  static_assert(std::is_arithmetic_v<X1> && std::is_arithmetic_v<Y1>);
 
   this->_value[0][0] = static_cast<T>(x0);
   this->_value[0][1] = static_cast<T>(y0);

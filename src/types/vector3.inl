@@ -130,7 +130,7 @@ constexpr auto vector_t<T, 3>::operator[](std::size_t i) noexcept -> T& {
   case 2:
     return this->z;
   }
-  return 0;
+  return this->x;
 }
 template <typename T>
 constexpr auto vector_t<T, 3>::operator[](std::size_t i) const noexcept -> const T& {
@@ -143,7 +143,7 @@ constexpr auto vector_t<T, 3>::operator[](std::size_t i) const noexcept -> const
   case 2:
     return this->z;
   }
-  return 0;
+  return this->x;
 }
 
 } // namespace math
