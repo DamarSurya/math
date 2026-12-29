@@ -1,6 +1,6 @@
 #pragma once
-#include "../types/matrix4x4.hpp"
-#include "../types/vector3.hpp"
+#include "../matrix4x4.hpp"
+#include "../vector3.hpp"
 
 namespace math {
 auto scale(const matrix4& mat, const vector3& vec) noexcept -> matrix4;

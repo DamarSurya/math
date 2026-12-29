@@ -1,7 +1,7 @@
 #pragma once
-#include "../types/vector3.hpp"
-#include "../types/vector_template.hpp"
-#include "../types/quaternion_template.hpp"
+#include "../vector3.hpp"
+#include "../vector_template.hpp"
+#include "../quaternion_template.hpp"
 
 #include "../concepts.hpp"
 

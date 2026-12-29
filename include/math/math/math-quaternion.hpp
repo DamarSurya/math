@@ -1,5 +1,5 @@
 #pragma once
-#include "../types/types-decl.hpp"
+#include "../types-decl.hpp"
 
 namespace math {
 auto magnitude(const quaternion& quat) noexcept -> float;
