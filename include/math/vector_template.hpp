@@ -17,7 +17,6 @@ public:
   constexpr vector_t( vector_t<T, Tsize>&& rhs) noexcept = default;
   constexpr vector_t(const vector_t<T, Tsize>& rhs) noexcept = default;
 
-  constexpr auto at(std::size_t i) const noexcept -> T;
 
   template <typename U>
   constexpr auto operator*(U scalar) const noexcept -> vector_t<T, Tsize>;

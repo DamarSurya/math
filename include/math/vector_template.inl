@@ -23,12 +23,6 @@ constexpr vector_t<T, Tsize>:: vector_t(Args... args) noexcept {
 
 
 template <typename T, std::size_t Tsize>
-constexpr auto vector_t<T, Tsize>::at(std::size_t i) const noexcept -> T {
-  assert(i < Tsize);
-  return this->_value[i];
-}
-
-template <typename T, std::size_t Tsize>
 template <typename U>
 constexpr auto vector_t<T, Tsize>::operator*(U scalar) const noexcept -> vector_t<T, Tsize> {
   auto res = vector_t<T, Tsize>();

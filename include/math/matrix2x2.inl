@@ -23,11 +23,6 @@ constexpr matrix_t<T, 2, 2>::matrix_t(X0 x0, Y0 y0,
 }
 
 template <typename T>
-constexpr auto matrix_t<T, 2, 2>::at(std::size_t row, std::size_t col) const noexcept -> T {
-  assert(row < rows && col < columns);
-  return this->_value[row][col];
-}
-template <typename T>
 constexpr auto matrix_t<T, 2, 2>::swap(matrix_t<T, 2, 2>& rhs) noexcept -> void {
   this->_value.swap(rhs._value);
 }

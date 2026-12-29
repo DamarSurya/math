@@ -1,5 +1,6 @@
 #pragma once
 #include "matrix_template.hpp"
+#include "quaternion_template.hpp"
 #include "vector_template.hpp"
 namespace math {
 using matrix4 = matrix_t<float, 4, 4>;
@@ -17,7 +18,6 @@ using dmatrix2 = matrix_t<double, 2, 2>;
 using imatrix2 = matrix_t<int, 2, 2>;
 using uimatrix2 = matrix_t<unsigned int, 2, 2>;
 
-
 using vector4 = vector_t<float, 4>;
 using dvector4 = vector_t<double, 4>;
 using ivector4 = vector_t<int, 4>;
@@ -33,5 +33,7 @@ using dvector2 = vector_t<double, 2>;
 using ivector2 = vector_t<int, 2>;
 using uivector2 = vector_t<unsigned int, 2>;
 
+using quaternion = quaternion_t<float>;
+using dquaternion = quaternion_t<double>;
 
-}
+} // namespace math

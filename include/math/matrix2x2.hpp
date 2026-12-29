@@ -27,7 +27,6 @@ public:
   constexpr matrix_t(matrix_t<T, 2, 2>&& rhs) noexcept = default;
   constexpr matrix_t(const matrix_t<T, 2, 2>& rhs) noexcept = default;
 
-  constexpr auto at(std::size_t row, std::size_t col) const noexcept -> T;
   constexpr auto swap(matrix_t<T, 2, 2>& rhs) noexcept -> void;
 
   template <typename U>
